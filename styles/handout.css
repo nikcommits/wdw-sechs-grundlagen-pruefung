@@ -1,0 +1,568 @@
+@font-face {
+  font-display: swap;
+  font-family: "Uthmanic Hafs";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/fonts/UthmanicHafs1Ver18.woff2") format("woff2");
+}
+
+:root {
+  /* WDW – Weg des Wissens Farbpalette */
+  --color-primary: #087466;
+  --color-primary-dark: #06443c;
+  --color-primary-soft: #e7f3f1;
+  --color-primary-soft-ink: #10211d;
+  --color-gold: #f1bd55;
+  --color-gold-ink: #17342e;
+  --color-gold-border: #d6a43f;
+  --color-gold-deep: #8b621d;
+  --color-gold-mono: #c8942f;
+
+  --color-paper: #fbfaf6;
+  --color-surface: #ffffff;
+  --color-border: #e8e7df;
+  --color-border-editorial: #d9d5ca;
+  --color-table-border: #eef0ed;
+
+  --color-ink: #13221f;
+  --color-ink-soft: #66716b;
+  --color-muted: #66716b;
+  --color-table-head: #64748b;
+
+  --font-sans: "Plus Jakarta Sans", "Avenir Next", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-arabic: "Uthmanic Hafs", "Traditional Arabic", "Geeza Pro", serif;
+
+  --radius-card: 10px;
+  --radius-sm: 5px;
+
+  --page-width: 210mm;
+  --page-height: 297mm;
+  --page-padding-x: 18mm;
+  --page-padding-top: 16mm;
+  --page-padding-bottom: 14mm;
+  --line: 1px solid var(--color-border-editorial);
+}
+
+* { box-sizing: border-box; }
+
+html { background: #e5e2d9; }
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 10pt;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration-color: var(--color-gold-border);
+  text-underline-offset: 0.14em;
+}
+
+p, ul, ol, blockquote { margin: 0 0 3mm; }
+ul, ol { padding-left: 5.5mm; }
+li + li { margin-top: 1.5mm; }
+strong { color: var(--color-ink); font-weight: 700; }
+
+h1, h2, h3 {
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 { font-size: 26pt; letter-spacing: -0.035em; max-width: 158mm; }
+h2 { color: var(--color-primary); font-size: 16pt; font-weight: 700; letter-spacing: -0.025em; margin-top: 2.5mm; }
+h3 { font-size: 13pt; letter-spacing: -0.02em; }
+
+table {
+  border-collapse: collapse;
+  margin: 3mm 0;
+  width: 100%;
+}
+
+th {
+  border-bottom: 1px solid var(--color-border-editorial);
+  color: var(--color-table-head);
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2mm 2.5mm;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+td {
+  border-bottom: 1px solid var(--color-table-border);
+  padding: 2.2mm 2.5mm;
+  vertical-align: top;
+}
+
+.skip-link { position: fixed; left: -999px; top: 0; }
+.skip-link:focus { left: 8px; z-index: 20; background: var(--color-surface); padding: 8px; }
+
+.screen-toolbar {
+  align-items: center;
+  background: var(--color-primary-dark);
+  border-bottom: 1px solid rgba(241, 189, 85, 0.35);
+  color: var(--color-paper);
+  display: flex;
+  font-size: 9pt;
+  gap: 4mm;
+  justify-content: center;
+  min-height: 12mm;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.screen-toolbar strong { color: var(--color-gold); }
+.handout { padding: 12mm 0 20mm; }
+
+.page {
+  background: var(--color-paper);
+  direction: ltr;
+  display: grid;
+  grid-template-rows: 11mm 1fr 8mm;
+  height: var(--page-height);
+  margin: 0 auto 12mm;
+  overflow: hidden;
+  padding: var(--page-padding-top) var(--page-padding-x) var(--page-padding-bottom);
+  position: relative;
+  width: var(--page-width);
+  box-shadow: 0 2mm 8mm rgba(19, 34, 31, 0.14);
+}
+
+.page__geometry {
+  border: 1px solid rgba(214, 164, 63, 0.28);
+  border-radius: 50%;
+  height: 76mm;
+  pointer-events: none;
+  position: absolute;
+  right: -48mm;
+  top: -47mm;
+  width: 76mm;
+}
+
+.page__geometry::before,
+.page__geometry::after { display: none; }
+
+.page__header,
+.page__footer {
+  align-items: center;
+  color: var(--color-muted);
+  display: flex;
+  font-size: 7.2pt;
+  letter-spacing: 0.14em;
+  position: relative;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.page__header {
+  border-bottom: var(--line);
+  gap: 3mm;
+  justify-content: space-between;
+  padding-bottom: 2.5mm;
+}
+
+.page__logo-wrap {
+  display: grid;
+}
+
+.page__logo {
+  display: block;
+  grid-area: 1 / 1;
+  height: 8.5mm;
+  object-fit: contain;
+  object-position: left center;
+  width: auto;
+}
+
+.page__logo--light-text { display: none; }
+
+.page__series {
+  color: var(--color-primary);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.page__content { min-height: 0; padding: 8mm 0 6mm; position: relative; z-index: 1; }
+.page__footer { border-top: var(--line); justify-content: space-between; padding-top: 3mm; }
+.page__footer-title { max-width: 95mm; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+
+.eyebrow,
+.page--quran .component--quran .component__label {
+  color: var(--color-gold-deep);
+  font-family: var(--font-sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  margin: 0 0 2.5mm;
+  text-transform: uppercase;
+}
+
+.component__label {
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  margin: 0 0 2mm;
+  text-transform: uppercase;
+}
+
+.section-lead {
+  color: var(--color-ink-soft);
+  font-family: var(--font-serif);
+  font-size: 12.2pt;
+  margin-top: 3mm;
+  max-width: 135mm;
+}
+
+/* Komponenten-System */
+.component {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  break-inside: avoid;
+  margin-top: 4.5mm;
+  padding: 4mm 5mm;
+  position: relative;
+}
+
+.component__body > :last-child { margin-bottom: 0; }
+
+/* Merksatz-/Definitionsboxen (Mint-Tint #e7f3f1) */
+.component--intro {
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(8, 116, 102, 0.18);
+  border-left: 1.1mm solid var(--color-primary);
+  color: var(--color-primary-soft-ink);
+  padding: 4.5mm 5.5mm;
+}
+
+.component--intro .component__body {
+  font-family: var(--font-serif);
+  font-size: 11.5pt;
+  line-height: 1.5;
+}
+
+.component--learning-goals {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 0.7mm solid var(--color-primary);
+}
+
+.component--learning-goals ul { columns: 2; column-gap: 9mm; }
+.component--learning-goals li { break-inside: avoid; }
+
+.component--definition {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.component--takeaway {
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(8, 116, 102, 0.22);
+  border-left: 1.2mm solid var(--color-primary-dark);
+  color: var(--color-primary-soft-ink);
+  font-family: var(--font-serif);
+  font-size: 11.5pt;
+  padding: 4mm 5.5mm;
+}
+
+.component--takeaway .component__label {
+  color: var(--color-primary-dark);
+}
+
+.component--note {
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(8, 116, 102, 0.18);
+  border-left: 1mm solid var(--color-gold-border);
+  color: var(--color-primary-soft-ink);
+}
+
+.component--note .component__label {
+  color: var(--color-gold-deep);
+}
+
+.component--source {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-top: var(--line);
+  color: var(--color-ink-soft);
+  font-size: 8.5pt;
+  padding: 3.5mm 0 1mm;
+}
+
+.page--content .component--source { clear: both; }
+
+.component--source .component__label {
+  color: var(--color-muted);
+  font-size: 7pt;
+}
+
+.component--summary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 0.7mm solid var(--color-gold-border);
+}
+
+.component--question {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.component--notes {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  min-height: 36mm;
+  padding: 4mm 5mm;
+}
+
+.component--notes::after {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 7.8mm,
+    var(--color-border-editorial) 8mm,
+    transparent 8.2mm
+  );
+  content: "";
+  inset: 11mm 5mm 4mm;
+  position: absolute;
+}
+
+/* Principle-Grid */
+.principle-grid {
+  display: grid;
+  gap: 3.5mm 5mm;
+  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-rows: repeat(3, auto);
+  margin-top: 4.5mm;
+}
+
+.principle-grid .component { margin: 0; padding: 4.5mm 5mm; }
+
+.principle-grid .component:nth-child(1) {
+  background: var(--color-primary-dark);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--color-gold-border);
+  color: #ffffff;
+  grid-column: 1;
+  grid-row: 1 / 4;
+  padding: 7.5mm 6.5mm;
+}
+
+.principle-grid .component:nth-child(n + 2) {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  grid-column: 2;
+}
+
+.principle-grid .component:nth-child(2) { grid-row: 1; }
+.principle-grid .component:nth-child(3) { grid-row: 2; }
+.principle-grid .component:nth-child(4) { grid-row: 3; }
+
+.component--principle .component__label {
+  color: var(--color-primary);
+  font-size: 7.2pt;
+  letter-spacing: 0.16em;
+}
+
+.principle-grid .component:nth-child(1) .component__label {
+  color: var(--color-gold);
+}
+
+.principle-grid .component:nth-child(1) strong {
+  color: #ffffff;
+}
+
+.component--principle .component__body { font-size: 9.8pt; }
+
+.component--principle .component__body strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 14.5pt;
+  margin-bottom: 1.5mm;
+}
+
+/* Cover-Seite (.hero-pattern + Tannen-Teal Dunkel) */
+.page--cover {
+  background: var(--color-primary-dark);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #ffffff;
+}
+
+.page--cover .page__geometry {
+  border-color: rgba(241, 189, 85, 0.35);
+}
+
+.page--cover .page__header {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.page--cover .page__footer {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.page--cover .page__logo {
+  height: 9.5mm;
+}
+
+.page--cover .page__logo--light-text {
+  display: block;
+  clip-path: inset(54% 0 0);
+  filter: brightness(0) invert(1);
+}
+
+.page--cover .page__series { color: var(--color-gold); }
+
+.page--cover h1 { color: #ffffff; font-size: 38pt; letter-spacing: -0.035em; max-width: 155mm; }
+.page--cover h2 { color: var(--color-gold); font-size: 20pt; margin-top: 3mm; }
+.page--cover .page__content { padding-top: 18mm; }
+
+.page--cover .cover-lead {
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-serif);
+  font-size: 13pt;
+  margin-top: 7mm;
+  max-width: 108mm;
+}
+
+.page--cover .cover-mark { height: 34mm; margin: 10mm 0 5mm; position: relative; width: 70mm; }
+.page--cover .cover-mark::before {
+  color: transparent;
+  content: "01";
+  font-family: var(--font-serif);
+  font-size: 52pt;
+  font-weight: 700;
+  left: 0;
+  line-height: 1;
+  position: absolute;
+  top: 0;
+  -webkit-text-stroke: 0.35mm rgba(241, 189, 85, 0.78);
+}
+
+.page--cover .cover-mark::after {
+  background: var(--color-gold);
+  bottom: 2mm;
+  content: "";
+  height: 0.45mm;
+  left: 0;
+  position: absolute;
+  width: 55mm;
+}
+
+.page--cover .cover-mark span { display: none; }
+
+.page--cover .component--note {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(241, 189, 85, 0.45);
+  border-left: 1.1mm solid var(--color-gold);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 8.5pt;
+  margin-top: 0;
+  max-width: 145mm;
+}
+
+.page--cover .component--note .component__label {
+  color: var(--color-gold);
+  font-size: 7pt;
+}
+
+/* Quran- & Belegseiten */
+.page--quran .page__content { display: flex; flex-direction: column; }
+
+.component--quran {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-bottom: 0.6mm solid var(--color-gold-border);
+  border-top: 0.6mm solid var(--color-gold-border);
+  margin-top: 6mm;
+  padding: 7mm 7mm;
+  text-align: center;
+}
+
+.component--quran .component__label { text-align: center; }
+
+.arabic {
+  color: var(--color-ink);
+  direction: rtl;
+  font-family: var(--font-arabic);
+  font-size: 21pt;
+  line-height: 1.75;
+  margin: 0 0 6mm;
+  unicode-bidi: isolate;
+}
+
+.arabic span,
+.quran-translation span { display: block; }
+
+.quran-translation {
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.55;
+  margin: 0 auto 3.5mm;
+  max-width: 142mm;
+}
+
+.quran-translation span + span { margin-top: 1.5mm; }
+
+.translation-credit {
+  color: var(--color-muted);
+  font-size: 7.8pt;
+  margin: 0;
+}
+
+.evidence-row { display: grid; gap: 6mm; grid-template-columns: 1.35fr 0.65fr; margin-top: 4mm; }
+.evidence-row .component { margin-top: 0; }
+
+/* Reflexions-Raster */
+.question-grid { display: grid; gap: 3mm; grid-template-columns: 1fr; margin-top: 4.5mm; }
+.question-grid .component {
+  display: grid;
+  gap: 4mm;
+  grid-template-columns: 36mm 1fr;
+  margin: 0;
+  min-height: 0;
+  padding: 3.8mm 5mm;
+}
+.question-grid .component__label {
+  color: var(--color-primary);
+  padding-top: 0.8mm;
+}
+.question-grid .component__body { font-family: var(--font-serif); font-size: 11.2pt; }
+
+@page { size: A4 portrait; margin: 0; }
+
+@media print {
+  html, body { background: transparent; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .screen-toolbar, .skip-link { display: none !important; }
+  .handout { padding: 0; }
+  .page { box-shadow: none; break-after: page; margin: 0; page-break-after: always; }
+  .page:not(.page--cover) { background: #ffffff; }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+}
+
+@media screen and (max-width: 850px) {
+  .handout { overflow-x: auto; padding-left: 12px; padding-right: 12px; }
+  .page { transform-origin: top left; }
+}

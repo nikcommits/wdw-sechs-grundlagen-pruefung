@@ -1,0 +1,20 @@
+@media screen {
+  .review-banner { max-width: 210mm; box-sizing: border-box; margin: 20px auto 0; padding: 18px 22px; background: #e8f3ed; border: 1px solid #b5d3c3; border-radius: 12px; color: #173a30; font: 15px/1.5 system-ui, sans-serif; }
+  .review-banner strong { display: block; font-size: 19px; }
+  .review-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .review-button, .review-mark { font: 600 14px/1.3 system-ui, sans-serif; cursor: pointer; border-radius: 7px; }
+  .review-button { background: #126956; border: 1px solid #126956; color: white; padding: 9px 13px; }
+  .review-button.secondary { background: white; color: #164d40; }
+  .review-target { position: relative; }
+  .review-mark { position: absolute; right: -27px; top: 0; width: 23px; height: 23px; padding: 0; border: 1px solid #4f8875; color: #185b48; background: #fff; z-index: 4; }
+  .review-mark.has-note { background: #126956; color: white; }
+  .review-dialog { border: 0; border-radius: 14px; padding: 0; width: min(520px, calc(100vw - 32px)); max-height: 85vh; box-shadow: 0 14px 60px #0005; color: #173a30; }
+  .review-dialog::backdrop { background: #102a24a8; }
+  .review-dialog form { padding: 24px; font: 15px/1.5 system-ui, sans-serif; }
+  .review-dialog h2 { font: 700 22px/1.2 system-ui, sans-serif; margin: 0 0 10px; }
+  .review-dialog .review-context { max-height: 110px; overflow: auto; padding: 10px; border-left: 3px solid #9ac1ad; background: #f3f7f4; white-space: pre-wrap; }
+  .review-dialog textarea { box-sizing: border-box; display: block; width: 100%; min-height: 130px; margin: 8px 0; padding: 10px; border: 1px solid #79988b; border-radius: 7px; font: inherit; resize: vertical; }
+  .review-hint { color: #405f53; font-size: 13px; }
+  @media (max-width: 720px) { .review-banner { margin: 12px; } .review-mark { right: -13px; } }
+}
+@media print { .review-banner, .review-mark, .review-dialog { display: none !important; } }
