@@ -15,6 +15,29 @@
   .review-dialog .review-context { max-height: 110px; overflow: auto; padding: 10px; border-left: 3px solid #9ac1ad; background: #f3f7f4; white-space: pre-wrap; }
   .review-dialog textarea { box-sizing: border-box; display: block; width: 100%; min-height: 130px; margin: 8px 0; padding: 10px; border: 1px solid #79988b; border-radius: 7px; font: inherit; resize: vertical; }
   .review-hint { color: #405f53; font-size: 13px; }
-  @media (max-width: 720px) { .review-banner { margin: 12px; } .review-mark { right: -13px; } }
+  @media (max-width: 850px) {
+    html, body { width: 100%; overflow-x: hidden; }
+    .screen-toolbar { position: static; min-height: 44px; padding: 8px 16px; }
+    .review-banner { margin: 12px; padding: 16px; }
+    .handout { overflow: visible; padding: 4px 12px 24px; }
+    .page { width: 100%; height: auto; min-height: 0; grid-template-rows: auto auto auto; overflow: hidden; margin: 0 auto 16px; padding: 20px 50px 20px 22px; }
+    .page__geometry { display: none; }
+    .page__header { min-height: 42px; gap: 12px; }
+    .page__series { font-size: 10px; text-align: right; letter-spacing: .08em; }
+    .page__content { padding: 24px 0; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
+    .page__content h1 { font-size: clamp(26px, 7vw, 34px); }
+    .page__content h2 { font-size: 22px; }
+    .page--cover h1 { font-size: clamp(32px, 9vw, 46px); }
+    .page--cover h2 { font-size: 24px; }
+    .page--cover .page__content { padding-top: 40px; }
+    .page__footer { gap: 8px; font-size: 10px; }
+    .page__footer-title { max-width: 55%; }
+    .component--quran { padding: 20px 14px; }
+    .arabic { font-size: 26px; line-height: 1.9; overflow-wrap: normal; }
+    .quran-translation, .component__body { font-size: 16px; }
+    .review-mark { right: -42px; width: 36px; height: 36px; font-size: 20px; }
+    .review-button { min-height: 44px; }
+    .review-dialog form { padding: 20px; }
+  }
 }
 @media print { .review-banner, .review-mark, .review-dialog { display: none !important; } }
